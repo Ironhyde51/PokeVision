@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokeVision: Gotta See 'Em All!</title>
+
+  <link rel="stylesheet" href="./public/style2.css" />
+  <link rel="stylesheet" href="public/style.css" />
+  <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+
+  <script src="https://unpkg.com/feather-icons"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+
+    <nav id="dynamicNav" class="bg-white shadow-md px-6 py-4 sticky top-0 z-50">
+      <div class="container mx-auto flex justify-between items-center">
+
+        <div class="flex items-center gap-3">
+          <div class="pokeball"></div>
+          <span class="text-2xl font-bold text-gray-800">PokeVision</span>
+        </div>
+
+        <div class="hidden md:flex gap-6 items-center text-gray-700 font-medium">
+          <a href="index.html" class="hover:text-electric transition">Home</a>
+          <a href="type-site.html" class="hover:text-electric transition">Types</a>
+          <a href="about.html" class="hover:text-electric transition">About</a>
+        </div>
+
+        <button id="mobileMenuBtn" class="md:hidden">
+          <i data-feather="menu"></i>
+        </button>
+      </div>
+
+      <div id="mobileMenu" class="hidden flex-col mt-4 md:hidden bg-gray-50 rounded-lg p-4 shadow-inner">
+        <a href="index.html" class="py-2 px-2 hover:text-electric transition">Home</a>
+        <a href="type-site.html" class="py-2 px-2 hover:text-electric transition">Types</a>
+        <a href="about.html" class="py-2 px-2 hover:text-electric transition">About</a>
+      </div>
+    </nav>
+  
+
+
+  <div id="pageLoader" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 items-center justify-center">
+    <div class="flex flex-col items-center gap-4">
+      <div class="pokeball pokeball-large"></div>
+      <div class="text-white text-lg font-semibold">Loading...</div>
+    </div>
+  </div>
+
+  <main class="container mx-auto px-4 py-24">
+    <div class="flex flex-col md:flex-row gap-8">
+
+
+      <div class="w-full md:w-1/4">
+        <div class="bg-white rounded-xl shadow-lg p-6 sticky top-24">
+
+          <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+            <i data-feather="search"></i> PokeFinder
+          </h2>
+
+
+          <input type="text" id="searchInput" placeholder="Search Pokémon..." oninput="applySearch()" class="w-full px-4 py-2 rounded-full border border-gray-300 
+                   focus:outline-none focus:ring-2 focus:ring-electric 
+                   focus:border-transparent mb-6" />
+
+
+          <h3 class="text-lg font-bold text-gray-700 mb-3">Filter by Type</h3>
+          <h6 class="text-l font-semibold text-gray-400 mb-1">press only one Type and and then press again to refresh</h6>
+
+          <div class="grid grid-cols-2 gap-2 mb-6">
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-electric text-white py-1 px-3 rounded-full text-sm">Electric</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-water text-white py-1 px-3 rounded-full text-sm">Water</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-fire text-white py-1 px-3 rounded-full text-sm">Fire</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-grass text-white py-1 px-3 rounded-full text-sm">Grass</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-poison text-white py-1 px-3 rounded-full text-sm">Poison</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-ground text-white py-1 px-3 rounded-full text-sm">Ground</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-rock text-white py-1 px-3 rounded-full text-sm">Rock</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-steel text-white py-1 px-3 rounded-full text-sm">Steel</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-dark text-white py-1 px-3 rounded-full text-sm">Dark</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-fighting text-white py-1 px-3 rounded-full text-sm">Fighting</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-psychic text-white py-1 px-3 rounded-full text-sm">Psychic</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-bug text-white py-1 px-3 rounded-full text-sm">Bug</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-normal text-white py-1 px-3 rounded-full text-sm">Normal</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-flying text-white py-1 px-3 rounded-full text-sm">Flying</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-ice text-white py-1 px-3 rounded-full text-sm">Ice</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-ghost text-white py-1 px-3 rounded-full text-sm">Ghost</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-dragon text-white py-1 px-3 rounded-full text-sm">Dragon</button>
+            <button onclick="onTypeButtonClick()"
+              class="type-filter-btn bg-fairy text-white py-1 px-3 rounded-full text-sm">Fairy</button>
+          </div>
+
+
+          <h3 class="text-lg font-semibold text-gray-700 mb-3">Sort by</h3>
+
+          <select id="sortSelect" onchange="applySorting()" class="w-full px-3 py-2 border border-gray-300 rounded-lg 
+                   focus:outline-none focus:ring-2 focus:ring-electric">
+
+            <option value="id">Pokédex Number</option>
+            <option value="name">Name (A-Z)</option>
+            <option value="weight">Weight</option>
+            <option value="height">Height</option>
+          </select>
+
+        </div>
+      </div>
+
+
+      <div class="w-full md:w-3/4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="pokemonGrid">
+        </div>
+
+
+        <div class="flex justify-center mt-8">
+          <div class="inline-flex rounded-md shadow-sm" role="group">
+
+            <button id="prevPage" onclick="previousPage()" class="px-4 py-2 text-sm font-medium text-gray-900 
+                     bg-white border border-gray-200 rounded-l-lg 
+                     hover:bg-gray-100 hover:text-electric transition-all">
+              <i data-feather="chevron-left"></i> Previous
+            </button>
+
+            <div class="px-4 py-2 text-sm font-medium text-gray-700 
+                        bg-gray-100 border-t border-b border-gray-200">
+              Page <span id="currentPage">1</span>
+              <div id="pageButtons"></div>
+
+            </div>
+
+            <button id="nextPage" onclick="nextPage()" class="px-4 py-2 text-sm font-medium text-gray-900 
+                     bg-white border border-gray-200 rounded-r-lg 
+                     hover:bg-gray-100 hover:text-electric transition-all">
+              Next <i data-feather="chevron-right"></i>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+
+  <div id="pokemonModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center 
+           justify-center p-4 z-50 hidden">
+    <div class="bg-white rounded-xl  shadow-2xl max-w-2xl w-full h-auto max-h-[90vh] overflow-y-auto">
+      <div class="relative">
+
+        <button id="closeModal" onclick="closeModal()" class="absolute right-4 top-4 bg-white rounded-full p-2 shadow-lg 
+                 hover:bg-gray-100 z-10">
+          <i data-feather="x"></i>
+        </button>
+
+        <div id="modalNavContainer" class="absolute left-0 right-0 flex justify-between px-4 z-20"
+          style="display:none; top: 200px;">
+          <button id="modalPrev" onclick="previousPokemon(); event.stopPropagation();" aria-label="Previous"
+            class="bg-white rounded-full p-2 shadow-lg hover:bg-gray-100">
+            <svg viewBox="0 0 24 24" class="w-5 h-5">
+              <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+            </svg>
+          </button>
+          <button id="modalNext" onclick="nextPokemon(); event.stopPropagation();" aria-label="Next"
+            class="bg-white rounded-full p-2 shadow-lg hover:bg-gray-100">
+            <svg viewBox="0 0 24 24" class="w-5 h-5">
+              <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="modalContent" class="p-6"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="components/template.js"></script>
+  <script src="components/navbar.js"></script>
+  <script src="components/loader.js"></script>
+  <script src="components/modal.js"></script>
+  <script src="components/seaching.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    feather.replace();
+  </script>
+
+</body>
+
+</html>

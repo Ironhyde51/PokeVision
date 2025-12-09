@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PokeVision: Gotta See 'Em All!</title>
+
+    <link rel="stylesheet" href="./public/style2.css" />
+    <link rel="stylesheet" href="public/style.css" />
+    <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+
+    <script src="https://unpkg.com/feather-icons"></script>
+
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <nav id="dynamicNav" class="bg-white shadow-md px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+
+            <div class="flex items-center gap-3">
+                <div class="pokeball"></div>
+                <span class="text-2xl font-bold text-gray-800">PokeVision</span>
+            </div>
+
+            <div class="hidden md:flex gap-6 items-center text-gray-700 font-medium">
+                <a href="index.html" class="hover:text-electric transition">Home</a>
+                <a href="type-site.html" class="hover:text-electric transition">Types</a>
+                <a href="about.html" class="hover:text-electric transition">About</a>
+            </div>
+
+            <button id="mobileMenuBtn" class="md:hidden">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden flex-col mt-4 md:hidden bg-gray-50 rounded-lg p-4 shadow-inner">
+            <a href="index.html" class="py-2 px-2 hover:text-electric transition">Home</a>
+            <a href="type-site.html" class="py-2 px-2 hover:text-electric transition">Types</a>
+            <a href="about.html" class="py-2 px-2 hover:text-electric transition">About</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-24">
+        <div class="flex flex-col md:flex-row gap-8">
+
+            <div class="w-full md:w-1/4">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                    <i data-feather="typ"></i> PokeTyps & Demageboard
+                </h2>
+            </div>
+        </div>
+        <img src="assets/type-chart.webp" alt="">
+
+
+
+        <script src="components/template.js"></script>
+        <script src="components/navbar.js"></script>
+        <script src="components/loader.js"></script>
+        <script src="components/modal.js"></script>
+        <script src="components/seaching.js"></script>
+
+        </div>
+    </main>
+</body>
+
+</html>

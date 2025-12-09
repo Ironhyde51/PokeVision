@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — PokeVision</title>
+    <link rel="stylesheet" href="./public/style2.css" />
+    <link rel="stylesheet" href="public/style.css" />
+    <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+    <nav id="dynamicNav" class="bg-white shadow-md px-6 py-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+
+            <div class="flex items-center gap-3">
+                <div class="pokeball"></div>
+                <span class="text-2xl font-bold text-gray-800">PokeVision</span>
+            </div>
+
+            <div class="hidden md:flex gap-6 items-center text-gray-700 font-medium">
+                <a href="index.html" class="hover:text-electric transition">Home</a>
+                <a href="type-site.html" class="hover:text-electric transition">Types</a>
+                <a href="about.html" class="hover:text-electric transition">About</a>
+            </div>
+
+            <button id="mobileMenuBtn" class="md:hidden">
+                <i data-feather="menu"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden flex-col mt-4 md:hidden bg-gray-50 rounded-lg p-4 shadow-inner">
+            <a href="index.html" class="py-2 px-2 hover:text-electric transition">Home</a>
+            <a href="type-site.html" class="py-2 px-2 hover:text-electric transition">Types</a>
+            <a href="about.html" class="py-2 px-2 hover:text-electric transition">About</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-24">
+        <article class="bg-white rounded-xl shadow-lg p-8">
+            <h1 class="text-3xl font-bold mb-4">Über PokeVision</h1>
+
+            <p class="mb-4">PokeVision ist eine kleine, lehrreiche Pokédex-Web-App, die Pokémon-Daten aus der
+                öffentlichen <strong>PokeAPI</strong> lädt und interaktiv darstellt. Ziel ist ein übersichtliches
+                Lernprojekt mit klaren, anfängerfreundlichen Templates und modularem JavaScript.</p>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Kurzbeschreibung</h2>
+            <ul class="list-disc pl-6 mb-4">
+                <li>Anzeige von Pokémon-Karten mit Typ-Badges und Farbverlauf.</li>
+                <li>Detailansicht (Modal) mit Stats, Abilities und Evolutionskette.</li>
+                <li>Suche, Filter nach Typen und Sortierung.</li>
+                <li>Großer Pokéball-Loader beim Seitenwechsel (konfigurierbar).</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Technologien</h2>
+            <ul class="list-disc pl-6 mb-4">
+                <li>Vanilla JavaScript (ES6+)</li>
+                <li>HTML5 &amp; CSS (Tailwind via CDN)</li>
+                <li>PokeAPI (<a href="https://pokeapi.co" class="text-electric underline">https://pokeapi.co</a>)</li>
+                <li>Feather Icons</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Projektstruktur (wichtigste Dateien)</h2>
+            <ul class="list-disc pl-6 mb-4">
+                <li><code>index.html</code> — Startseite mit Grid, Suche, Filter, Pagination und Modal.</li>
+                <li><code>about.html</code> — Diese Datei (Projektinfo &amp; Hinweise).</li>
+                <li><code>script.js</code> — Core-Logik: Laden der Daten, Rendering, Pagination.</li>
+                <li><code>components/template.js</code> — Alle HTML-Template-Funktionen (Karten, Modal-Teile).</li>
+                <li><code>components/modal.js</code> — Modal-Logik (öffnen, füllen, Evolution laden).</li>
+                <li><code>components/loader.js</code> — Loader-Funktionen (Anzeige, Navigation).</li>
+                <li><code>components/navbar.js</code> — Navbar-Komponente &amp; interaktive Navbar-Funktionen.</li>
+                <li><code>components/seaching.js</code> — Suche, Typ-Filter, Sortierung (sic).</li>
+                <li><code>style.css</code> — Projekt-spezifische CSS-Regeln.</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">API &amp; Daten</h2>
+            <p class="mb-4">Alle Pokémon-Daten werden von <a href="https://pokeapi.co"
+                    class="text-electric underline">PokeAPI</a> geladen (nur Leserechte). Beispielsweise werden
+                verwendet:</p>
+            <ul class="list-disc pl-6 mb-4">
+                <li><code>/api/v2/pokemon/{nameOrId}</code> — Basisdaten (Sprites, Typen, Stats, Abilities).</li>
+                <li><code>/api/v2/pokemon-species/{id}</code> — Species-Daten (Evolution Chain URL).</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Installation / Lokales Testen</h2>
+            <ol class="list-decimal pl-6 mb-4">
+                <li>Einfach die Dateien im lokalen Ordner öffnen (kein Build-System erforderlich).</li>
+                <li>Auf Windows: Doppelklick auf <code>index.html</code> oder mit einem lokalen Server (z. B. VS Code
+                    Live Server) öffnen.</li>
+                <li>Stelle sicher, dass Internetzugang besteht, damit Tailwind CDN und die PokeAPI erreichbar sind.</li>
+            </ol>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Bekannte Einschränkungen</h2>
+            <ul class="list-disc pl-6 mb-4">
+                <li>Die App nutzt öffentliche API-Anfragen; Rate-Limiting durch PokeAPI kann auftreten.</li>
+                <li>Einige Pokémon haben kein offizielles Artwork; es gibt einen Fallback auf Standard-Sprites.</li>
+                <li>Browser-Sicherheitsbeschränkungen können das Verhalten beim Neuladen beeinflussen.</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Autoren &amp; Kontakt</h2>
+            <p class="mb-4">Autor: <strong>Renato L.</strong> (Projekt-Repo:
+                <code>https://github.com/Ironhyde51/pokedex.git</code>)</p>
+            <p class="mb-4">https://github.com/Ironhyde51.</p>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Lizenz</h2>
+            <p class="mb-4">Momentan ist keine Lizenzdatei im Repository vorhanden. Wenn du eine Lizenz möchtest (z. B.
+                MIT), füge eine <code>LICENSE</code>-Datei hinzu und teile mir mit, welche Lizenz ich hier verlinken
+                soll.</p>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Changelog / Version</h2>
+            <ul class="list-disc pl-6 mb-4">
+                <li>2025-11-30 — Refaktor: JS in Komponenten aufgeteilt; Modal, Loader und Templates modularisiert.</li>
+            </ul>
+
+            <h2 class="text-2xl font-semibold mt-6 mb-2">Credits</h2>
+            <ul class="list-disc pl-6 mb-6">
+                <li>PokeAPI — für die Pokémon-Daten.</li>
+                <li>Feather Icons — für kleine Symbole.</li>
+                <li>Tailwind CDN — für das Styling.</li>
+            </ul>
+
+            <div class="flex gap-4">
+                <a href="index.html" class="px-4 py-2 bg-electric text-white rounded-lg">Zurück zur Startseite</a>
+                <a href="https://pokeapi.co" target="_blank"
+                    class="px-4 py-2 border border-gray-300 rounded-lg">PokeAPI</a>
+            </div>
+
+        </article>
+    </main>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+
+</html>
