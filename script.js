@@ -284,4 +284,10 @@ function startApp() {
 
 
 
+function showModalFromId(id) {
+    showModalById(id);
+}
+
+
+
 window.onload = startApp;
