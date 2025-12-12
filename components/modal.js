@@ -1,9 +1,12 @@
 
 function showModal(pokemon) {
-    let index = filteredPokemon.indexOf(pokemon);
+    let pageList = getCurrentPagePokemon();        
+    let index = pageList.indexOf(pokemon);         
+
     if (index >= 0) {
         currentModalIndex = index;
     }
+
     fillModalWithData(pokemon);
     openModal();
 }
@@ -18,38 +21,48 @@ function showModalById(id) {
 }
 
 function previousPokemon() {
+    let pageList = getCurrentPagePokemon();
+
     if (currentModalIndex > 0) {
         currentModalIndex = currentModalIndex - 1;
-        let p = filteredPokemon[currentModalIndex];
+        let p = pageList[currentModalIndex];
         fillModalWithData(p);
         updateModalNavButtons();
     }
 }
-
-
 
 function nextPokemon() {
-    let last = filteredPokemon.length - 1;
+    let pageList = getCurrentPagePokemon();
+    let last = pageList.length - 1;
+
     if (currentModalIndex < last) {
         currentModalIndex = currentModalIndex + 1;
-        let p = filteredPokemon[currentModalIndex];
+        let p = pageList[currentModalIndex];
         fillModalWithData(p);
         updateModalNavButtons();
     }
 }
 
-
-
 function updateModalNavButtons() {
+    let pageList = getCurrentPagePokemon();  
+    let last = pageList.length - 1;           
     let prev = document.getElementById('modalPrev');
     let next = document.getElementById('modalNext');
-    let last = filteredPokemon.length - 1;
-
-    if (prev) prev.disabled = currentModalIndex <= 0;
-    if (next) next.disabled = currentModalIndex >= last;
+    if (prev) {
+        if (currentModalIndex === 0) {
+            prev.style.display = "none";   
+        } else {
+            prev.style.display = "flex";   
+        }
+    }
+    if (next) {
+        if (currentModalIndex >= last) {
+            next.style.display = "none";   
+        } else {
+            next.style.display = "flex";   
+        }
+    }
 }
-
-
 
 function fillModalWithData(pokemon) {
     let modal = document.getElementById('modalContent');
@@ -61,8 +74,6 @@ function fillModalWithData(pokemon) {
     feather.replace();
     loadEvolutionChain(pokemon.id);
 }
-
-
 
 function getModalContentHTML(pokemon) {
     let height = (pokemon.height / 10).toFixed(1);
@@ -80,8 +91,6 @@ function getModalContentHTML(pokemon) {
         '<h3 class="text-xl font-bold mt-4">Evolution Chain</h3>' + evoBox;
 }
 
-
-
 function createStatsHTML(stats) {
     return stats.map(s => {
         let value = s.base_stat;
@@ -90,8 +99,6 @@ function createStatsHTML(stats) {
         return getStatLineHTML(s.stat.name.replace('-', ' '), value, widthPercent);
     }).join('');
 }
-
-
 
 function applyModalStyle(modal, typeName) {
     let color = getTypeColor(typeName);
@@ -104,15 +111,11 @@ function applyModalStyle(modal, typeName) {
     modal.style.color = 'darkslategray';
 }
 
-
-
 async function loadEvolutionChain(pokemonId) {
     let chain = await fetchEvolutionChain(pokemonId);
     let names = traverseChainNames(chain.chain);
     renderEvolutionChain(names);
 }
-
-
 
 async function fetchEvolutionChain(pokemonId) {
     let speciesRes = await fetch(
@@ -123,8 +126,6 @@ async function fetchEvolutionChain(pokemonId) {
     return await chainRes.json();
 }
 
-
-
 function renderEvolutionChain(names) {
     let container = document.querySelector('.evolution-chain');
     if (container === null || container === undefined) {
@@ -133,8 +134,6 @@ function renderEvolutionChain(names) {
     container.innerHTML = '';
     loadEvolutionStage(names, container, 0);
 }
-
-
 
 async function loadEvolutionStage(names, container, index) {
     if (index >= names.length) {
@@ -150,8 +149,6 @@ async function loadEvolutionStage(names, container, index) {
     loadEvolutionStage(names, container, index + 1);
 }
 
-
-
 function getPokemonSprite(data) {
     let sprite = data.sprites.front_default;
     if (data.sprites && data.sprites.other && data.sprites.other['showdown'] && data.sprites.other['showdown'].front_default) {
@@ -160,13 +157,9 @@ function getPokemonSprite(data) {
     return sprite;
 }
 
-
-
 function insertHtmlInto(container, html) {
     container.innerHTML = container.innerHTML + html;
 }
-
-
 
 function openModal() {
     let modal = document.getElementById('pokemonModal');
@@ -182,8 +175,6 @@ function openModal() {
     }
     updateModalNavButtons();
 }
-
-
 
 function closeModal() {
     let modal = document.getElementById('pokemonModal');

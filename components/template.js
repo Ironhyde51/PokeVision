@@ -7,19 +7,13 @@ function getCardHTML(name, id, image, typesHTML) {
     '</div>';
 }
 
-
-
 function getTypeBadgeHTML(typeName, bgColor, textColor) {
     return '<span class="type-badge capitalize px-2 py-1 rounded" style="background:' + bgColor + '; color:' + textColor + '">' + typeName + '</span>';
 }
 
-
-
 function getLoadingCardHTML() {
     return '<div class="pokemon-card-loader animate-pulse bg-white rounded-xl shadow-lg p-6 h-64"></div>';
 }
-
-
 
 function getModalHeaderHTML(name, id, image) {
     return '<div class="w-full text-center">' +
@@ -28,8 +22,6 @@ function getModalHeaderHTML(name, id, image) {
         '<p class="text-gray-500">#' + id + '</p>' +
     '</div>';
 }
-
-
 
 function getModalInfoHTML(height, weight) {
     return '<div class="grid grid-cols-2 gap-4">' +
@@ -44,8 +36,6 @@ function getModalInfoHTML(height, weight) {
     '</div>';
 }
 
-
-
 function getStatLineHTML(statName, displayValue, widthPercent) {
     return '<div class="mb-3">' +
         '<div class="flex justify-between mb-1">' +
@@ -57,8 +47,6 @@ function getStatLineHTML(statName, displayValue, widthPercent) {
         '</div>' +
     '</div>';
 }
-
-
 
 function getEvolutionHTML(name, image) {
     return '<div class="flex flex-col items-center cursor-pointer">' +

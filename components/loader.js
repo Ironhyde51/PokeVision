@@ -6,14 +6,10 @@ function showLoaderAndNavigate(href) {
     }, 1000);
 }
 
-
-
 function showLoaderFor(milliseconds, callbackFunction) {
     showLoader();
     hideLoaderAfter(milliseconds, callbackFunction);
 }
-
-
 
 function showLoader() {
     let loader = document.getElementById('pageLoader');
@@ -22,8 +18,6 @@ function showLoader() {
         loader.classList.add('flex');
     }
 }
-
-
 
 function hideLoaderAfter(milliseconds, callbackFunction) {
     setTimeout(function () {
@@ -34,8 +28,6 @@ function hideLoaderAfter(milliseconds, callbackFunction) {
     }, milliseconds);
 }
 
-
-
 function hideLoader() {
     let loader = document.getElementById('pageLoader');
     if (loader) {
@@ -43,8 +35,6 @@ function hideLoader() {
         loader.classList.add('hidden');
     }
 }
-
-
 
 function bindUnloadLoader() {
     let loader = document.getElementById('pageLoader');

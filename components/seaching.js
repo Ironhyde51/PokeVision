@@ -1,3 +1,4 @@
+
 function applySearch() {
     let searchBox = document.getElementById('searchInput');
     let searchText = searchBox.value.toLowerCase();

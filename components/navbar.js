@@ -3,8 +3,6 @@ function toggleMenu(menu) {
     menu.classList.toggle('hidden');
 }
 
-
-
 function bindMobileMenuToggle() {
     let button = document.getElementById('mobileMenuBtn');
     let menu = document.getElementById('mobileMenu');
@@ -16,8 +14,6 @@ function bindMobileMenuToggle() {
         toggleMenu(menu);
     };
 }
-
-
 
 function bindMobileTypesToggle() {
     let button = document.getElementById('mobileTypesBtn');
@@ -32,16 +28,12 @@ function bindMobileTypesToggle() {
     button.onclick = toggle;
 }
 
-
-
 function bindPageLoaderLinks() {
     let anchors = document.querySelectorAll('a[href]');
     for (let i = 0; i < anchors.length; i++) {
         setupAnchorLoader(anchors[i]);
     }
 }
-
-
 
 function setupAnchorLoader(anchor) {
     let href = anchor.getAttribute('href');
@@ -56,16 +48,12 @@ function setupAnchorLoader(anchor) {
     };
 }
 
-
-
 function isIgnoredLink(href) {
     if (href === '#') return true;
     if (href.indexOf('mailto:') === 0) return true;
     if (href.indexOf('javascript:') === 0) return true;
     return false;
 }
-
-
 
 function prevent(event) {
     if (event === null || event === undefined) {
@@ -77,8 +65,6 @@ function prevent(event) {
     }
     event.preventDefault();
 }
-
-
 
 function setupNavbarInteractivity() {
     bindMobileMenuToggle();

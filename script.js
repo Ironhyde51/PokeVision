@@ -5,8 +5,6 @@ let currentPage = 1;
 let itemsPerPage = 33;
 let currentModalIndex = 0;
 
-
-
 function getTypeColor(type) {
     let colors = {
         electric: '#F8D030', water: '#6890F0', fire: '#F08030', grass: '#78C850',
@@ -18,8 +16,6 @@ function getTypeColor(type) {
     return colors[type] || '#ffffff';
 }
 
-
-
 function createAbilitiesHTML(abilities) {
     let html = '';
     for (let i = 0; i < abilities.length; i++) {
@@ -28,8 +24,6 @@ function createAbilitiesHTML(abilities) {
     }
     return '<div class="flex flex-wrap gap-2 mt-2">' + html + '</div>';
 }
-
-
 
 function traverseChainNames(node) {
     let names = [];
@@ -46,23 +40,17 @@ function traverseChainNames(node) {
     return names;
 }
 
-
-
 function processNode(queue, names) {
     let n = queue.shift();
     names.push(n.species.name);
     addEvolutionsToQueue(n, queue);
 }
 
-
-
 function addEvolutionsToQueue(node, queue) {
     for (let i = 0; i < node.evolves_to.length; i++) {
         queue.push(node.evolves_to[i]);
     }
 }
-
-
 
 function getContrastColor(hex) {
     let cleanHex = hex.replace('#', '');
@@ -79,8 +67,6 @@ function getContrastColor(hex) {
     }
 }
 
-
-
 function escapeChar(c) {
     if (c === '&') return '&amp;';
     if (c === '<') return '&lt;';
@@ -89,8 +75,6 @@ function escapeChar(c) {
     if (c === "'") return '&#039;';
     return c;
 }
-
-
 
 function escapeHtml(str) {
     if (!str) return '';
@@ -101,16 +85,12 @@ function escapeHtml(str) {
     return result;
 }
 
-
-
 async function getPokemon(nameOrId) {
     let url = 'https://pokeapi.co/api/v2/pokemon/' + nameOrId;
     let response = await fetch(url);
     let data = await response.json();
     return data;
 }
-
-
 
 async function fetchAllPokemon() {
     let url = 'https://pokeapi.co/api/v2/pokemon?limit=1025';
@@ -125,21 +105,15 @@ async function fetchAllPokemon() {
     renderGrid();
 }
 
-
-
 function getCurrentPagePokemon() {
     let start = (currentPage - 1) * itemsPerPage;
     let end = start + itemsPerPage;
     return filteredPokemon.slice(start, end);
 }
 
-
-
 function showNoPokemonMessage(grid) {
     grid.innerHTML = '<div class="col-span-full text-center p-6 bg-white rounded-xl shadow-lg">“The Pokémon you were looking for was not found.”</div>';
 }
-
-
 
 function renderGrid() {
     let grid = document.getElementById('pokemonGrid');
@@ -156,8 +130,6 @@ function renderGrid() {
     feather.replace();
 }
 
-
-
 function getPokemonTypesHTML(pokemon) {
     let typesHTML = '';
     for (let i = 0; i < pokemon.types.length; i++) {
@@ -169,15 +141,11 @@ function getPokemonTypesHTML(pokemon) {
     return typesHTML;
 }
 
-
-
 function setupCardElement(card, pokemon) {
     let color = getTypeColor(pokemon.types[0].type.name);
     card.style.background = 'linear-gradient(180deg, ' + color + ' 0%, ' + color + 'CC 35%, #ffffff 90%)';
     card.onclick = function () { showModal(pokemon); };
 }
-
-
 
 function addCardToGrid(pokemon, grid) {
     let img = pokemon.sprites.other["official-artwork"].front_default || pokemon.sprites.front_default;
@@ -194,17 +162,12 @@ function addCardToGrid(pokemon, grid) {
     grid.insertAdjacentHTML("beforeend", html);
 }
 
-
-
-
 function updatePagination() {
     let maxPage = Math.ceil(filteredPokemon.length / itemsPerPage);
     document.getElementById('currentPage').textContent = currentPage;
     document.getElementById('prevPage').disabled = currentPage === 1;
     document.getElementById('nextPage').disabled = currentPage >= maxPage;
 }
-
-
 
 function previousPage() {
     if (currentPage > 1) {
@@ -214,8 +177,6 @@ function previousPage() {
         });
     }
 }
-
-
 
 function nextPage() {
     let maxPage = Math.ceil(filteredPokemon.length / itemsPerPage);
@@ -227,8 +188,6 @@ function nextPage() {
     }
 }
 
-
-
 function bindSearchAndSort() {
     let search = document.getElementById('searchInput');
     if (search) search.oninput = applySearch;
@@ -237,16 +196,12 @@ function bindSearchAndSort() {
     if (sort) sort.onchange = applySorting;
 }
 
-
-
 function bindPagination() {
     let prev = document.getElementById('prevPage');
     if (prev) prev.onclick = previousPage;
     let next = document.getElementById('nextPage');
     if (next) next.onclick = nextPage;
 }
-
-
 
 function bindTypeButtons() {
     let buttons = document.querySelectorAll('.type-filter-btn');
@@ -256,16 +211,12 @@ function bindTypeButtons() {
     }
 }
 
-
-
 function bindModal() {
     let closeBtn = document.getElementById('closeModal');
     if (closeBtn) closeBtn.onclick = closeModal;
     const modal = document.getElementById('pokemonModal');
     if (modal) modal.onclick = function (e) { if (e && e.target === modal) closeModal(); };
 }
-
-
 
 function setupEventListeners() {
     bindSearchAndSort();
@@ -274,20 +225,14 @@ function setupEventListeners() {
     bindModal();
 }
 
-
-
 function startApp() {
     fetchAllPokemon();
     setupEventListeners();
     setupNavbarInteractivity();
 }
 
-
-
 function showModalFromId(id) {
     showModalById(id);
 }
-
-
 
 window.onload = startApp;
