@@ -15,13 +15,11 @@ function applySearch() {
 }
 
 function getActiveTypes() {
-    let buttons = document.querySelectorAll('.type-filter-btn.bg-opacity-50');
-    let types = [];
-    for (let i = 0; i < buttons.length; i++) {
-        types[types.length] = buttons[i].textContent.toLowerCase();
-    }
-    return types;
+    let active = document.querySelector('.type-filter-btn.bg-opacity-50');
+    if (active === null || active === undefined ) return [];
+    return [active.textContent.toLowerCase()];
 }
+
 
 function pokemonMatchesType(pokemon, types) {
     for (let i = 0; i < pokemon.types.length; i++) {
@@ -50,13 +48,58 @@ function applyTypeFilter() {
     renderGrid();
 }
 
-function onTypeButtonClick(button) {
-    if (button.className.indexOf('bg-opacity-50') === -1) {
-        button.className += ' bg-opacity-50';
-    } else {
-        button.className = button.className.replace(' bg-opacity-50', '');
+function resetTypeButtons() {
+    let buttons = document.querySelectorAll('.type-filter-btn');
+
+    for (let i = 0; i < buttons.length; i++) {
+        buttons[i].className =
+            buttons[i].className.replace(' bg-opacity-50', '');
+
+        buttons[i].style.backgroundColor = '';
+        buttons[i].style.filter = '';
+        buttons[i].onmouseenter = null;
+        buttons[i].onmouseleave = null;
     }
+}
+
+function activateTypeButton(button) {
+    let type = button.textContent.toLowerCase();
+    let color = getTypeColor(type);
+
+    button.className += ' bg-opacity-50';
+    button.style.backgroundColor = color;
+
+    addHoverEffect(button, color);
+}
+
+function addHoverEffect(button, color) {
+    button.onmouseenter = function () {
+        button.style.filter = 'brightness(0.85)';
+    };
+
+    button.onmouseleave = function () {
+        button.style.filter = 'brightness(1)';
+    };
+}
+
+function onTypeButtonClick(button) {
+    resetTypeButtons();
+    activateTypeButton(button);
     applyTypeFilter();
+}
+
+function resetAllFilters() {
+    resetTypeButtons();
+
+    let search = document.getElementById('searchInput');
+    if (search) {
+        search.value = '';
+    }
+
+    filteredPokemon = allPokemon.slice();
+    currentPage = 1;
+
+    renderGrid();
 }
 
 function getSortType() {

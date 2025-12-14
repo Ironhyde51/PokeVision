@@ -223,6 +223,11 @@ function setupEventListeners() {
     bindPagination();
     bindTypeButtons();
     bindModal();
+
+    let resetBtn = document.getElementById('resetFilters');
+    if (resetBtn) {
+        resetBtn.onclick = resetAllFilters;
+    }
 }
 
 function startApp() {
@@ -235,4 +240,9 @@ function showModalFromId(id) {
     showModalById(id);
 }
 
-window.onload = startApp;
+function startApp() {
+    fetchAllPokemon();
+    setupEventListeners();
+    setupNavbarInteractivity();
+}
+

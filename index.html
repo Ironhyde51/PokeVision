@@ -14,35 +14,36 @@
 
 </head>
 
-<body class="bg-gray-100 min-h-screen" onload="startApp">
+<body class="bg-gray-100 min-h-screen" onload="startApp()">
 
 
-    <nav id="dynamicNav" class="bg-white shadow-md px-6 py-4 sticky top-0 z-50">
-      <div class="container mx-auto flex justify-between items-center">
 
-        <div class="flex items-center gap-3">
-          <div class="pokeball"></div>
-          <span class="text-2xl font-bold text-gray-800">PokeVision</span>
-        </div>
+  <nav id="dynamicNav" class="bg-white shadow-md px-6 py-4 sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center">
 
-        <div class="hidden md:flex gap-6 items-center text-gray-700 font-medium">
-          <a href="index.html" class="hover:text-electric transition">Home</a>
-          <a href="type-site.html" class="hover:text-electric transition">Types</a>
-          <a href="about.html" class="hover:text-electric transition">About</a>
-        </div>
-
-        <button id="mobileMenuBtn" class="md:hidden">
-          <i data-feather="menu"></i>
-        </button>
+      <div class="flex items-center gap-3">
+        <div class="pokeball"></div>
+        <span class="text-2xl font-bold text-gray-800">PokeVision</span>
       </div>
 
-      <div id="mobileMenu" class="hidden flex-col mt-4 md:hidden bg-gray-50 rounded-lg p-4 shadow-inner">
-        <a href="index.html" class="py-2 px-2 hover:text-electric transition">Home</a>
-        <a href="type-site.html" class="py-2 px-2 hover:text-electric transition">Types</a>
-        <a href="about.html" class="py-2 px-2 hover:text-electric transition">About</a>
+      <div class="hidden md:flex gap-6 items-center text-gray-700 font-medium">
+        <a href="index.html" class="hover:text-electric transition">Home</a>
+        <a href="type-site.html" class="hover:text-electric transition">Types</a>
+        <a href="about.html" class="hover:text-electric transition">About</a>
       </div>
-    </nav>
-  
+
+      <button id="mobileMenuBtn" class="md:hidden">
+        <i data-feather="menu"></i>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden flex-col mt-4 md:hidden bg-gray-50 rounded-lg p-4 shadow-inner">
+      <a href="index.html" class="py-2 px-2 hover:text-electric transition">Home</a>
+      <a href="type-site.html" class="py-2 px-2 hover:text-electric transition">Types</a>
+      <a href="about.html" class="py-2 px-2 hover:text-electric transition">About</a>
+    </div>
+  </nav>
+
 
 
   <div id="pageLoader" class="hidden fixed inset-0 bg-black bg-opacity-60 z-50 items-center justify-center">
@@ -70,8 +71,7 @@
 
 
           <h3 class="text-lg font-bold text-gray-700 mb-3">Filter by Type</h3>
-          <h6 class="text-l font-semibold text-gray-400 mb-1">press only one Type and and then press again to refresh</h6>
-
+          
           <div class="grid grid-cols-2 gap-2 mb-6">
             <button onclick="onTypeButtonClick()"
               class="type-filter-btn bg-electric text-white py-1 px-3 rounded-full text-sm">Electric</button>
@@ -109,6 +109,10 @@
               class="type-filter-btn bg-dragon text-white py-1 px-3 rounded-full text-sm">Dragon</button>
             <button onclick="onTypeButtonClick()"
               class="type-filter-btn bg-fairy text-white py-1 px-3 rounded-full text-sm">Fairy</button>
+            <button id="resetFilters" class="px-4 py-2 rounded-full bg-gray-300 hover:bg-gray-400 transition">
+              reset Filters
+            </button>
+
           </div>
 
 
